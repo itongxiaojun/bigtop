@@ -104,8 +104,9 @@ bigtop {
     'scala' { version = '2.12.20'; version_base = version }
   }
   apache {
-    APACHE_MIRROR = "https://apache.osuosl.org"
-    APACHE_ARCHIVE = "https://archive.apache.org/dist"
+    // 支持通过环境变量指向 Nexus（统一下载来源），默认仍用 Apache 官方镜像
+    APACHE_MIRROR = System.getenv('BIGTOP_APACHE_MIRROR') ?: "https://apache.osuosl.org"
+    APACHE_ARCHIVE = System.getenv('BIGTOP_APACHE_ARCHIVE') ?: "https://archive.apache.org/dist"
   }
 /** End of Base Configuration */
 
