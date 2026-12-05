@@ -21,6 +21,7 @@ set -e
 
 mvn clean compile package install \
         -DskipTests=true       \
+        -pl "!plugin-kylin,!ranger-kylin-plugin-shim" \
         -Dcheckstyle.skip=true \
         -Djacoco.skip=true     \
         -Dpmd.skip=true        \
