@@ -1,0 +1,14 @@
+--- a/hadoop-hdfs-project/hadoop-hdfs-native-client/src/CMakeLists.txt
++++ b/hadoop-hdfs-project/hadoop-hdfs-native-client/src/CMakeLists.txt
+@@ -30,6 +30,11 @@
+ 
+ set(CMAKE_CXX_STANDARD 17)
+ 
++# GCC < 9 requires explicit libstdc++fs for std::filesystem
++if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 9.0)
++  link_libraries(stdc++fs)
++endif()
++
+ if (MSVC)
+     # Instructs MSVC to use the static version of the runtime library.
+     # More info - https://docs.microsoft.com/en-us/cpp/build/reference/md-mt-ld-use-run-time-library?view=msvc-170
