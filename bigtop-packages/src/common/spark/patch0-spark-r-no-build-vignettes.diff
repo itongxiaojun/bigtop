@@ -5,7 +5,7 @@
  if [ -d "$SPARK_JARS_DIR" ]; then
    # Build a zip file containing the source package with vignettes
 -  SPARK_HOME="${SPARK_HOME}" "$R_SCRIPT_PATH/R" CMD build "$FWDIR/pkg"
-+  SPARK_HOME="${SPARK_HOME}" "$R_SCRIPT_PATH/R" CMD build --no-build-vignettes "$FWDIR/pkg"
++  SPARK_HOME="${SPARK_HOME}" "$R_SCRIPT_PATH/R" CMD build --no-build-vignettes --no-manual "$FWDIR/pkg"
  
    find pkg/vignettes/. -not -name '.' -not -name '*.Rmd' -not -name '*.md' -not -name '*.pdf' -not -name '*.html' -delete
  else
