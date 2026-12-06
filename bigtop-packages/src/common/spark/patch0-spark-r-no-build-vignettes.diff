@@ -1,0 +1,12 @@
+--- a/R/check-cran.sh
++++ b/R/check-cran.sh
+@@ -42,7 +42,8 @@
+ 
+ if [ -d "$SPARK_JARS_DIR" ]; then
+   # Build a zip file containing the source package with vignettes
+-  SPARK_HOME="${SPARK_HOME}" "$R_SCRIPT_PATH/R" CMD build "$FWDIR/pkg"
++  # 跳过 vignette 构建：新版 R/knitr 环境下 SparkR vignette 会失败（EVAL_CHUNK），且不影响使用
++  SPARK_HOME="${SPARK_HOME}" "$R_SCRIPT_PATH/R" CMD build --no-build-vignettes "$FWDIR/pkg"
+ 
+   find pkg/vignettes/. -not -name "." -not -name "*.Rmd" -not -name "*.md" -not -name "*.pdf" -not -name "*.html" -delete
+ else
