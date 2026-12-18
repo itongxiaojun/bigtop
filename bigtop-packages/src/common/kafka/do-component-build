@@ -36,7 +36,43 @@ export MAVEN_OPTS="-Xmx2g -XX:ReservedCodeCacheSize=512m"
 # Rewrite the zookeeper version defined in gradle/dependencies.gradle directly
 # with $ZOOKEEPER_VERSION, because we can't override it via command line option.
 sed -i -e 's/zookeeper: *"\([0-9]\{1,\}\.\)*[0-9]\{1,\}"/zookeeper: "'${ZOOKEEPER_VERSION}'"/' gradle/dependencies.gradle
-./gradlew -PscalaVersion=${SCALA_VERSION} clean releaseTarGz -x signArchives
+# Redoop CI: the builder image injects HTTP Nexus repositories for Gradle
+# plugin/dependency resolution. Gradle 7 rejects plain HTTP unless the repo is
+# explicitly allowed, and Nexus can serve broken .module metadata as an HTML
+# page (e.g. org.nosphere.apache:creadur-rat-gradle). Generate a local init
+# script that allows HTTP and forces POM-only metadata for the Nexus repo.
+cat > .redoop-ci-gradle-allow-insecure.gradle <<'REDOOP_GRADLE_EOF'
+def allowHttp = { repos ->
+    repos.all { r ->
+        if (r.hasProperty("url") && r.url != null && r.url.scheme == "http") {
+            r.allowInsecureProtocol = true
+        }
+    }
+}
+def forcePom = { repos ->
+    repos.all { r ->
+        if (r.hasProperty("url") && r.url != null &&
+            r.url.toString().contains("192.168.100.103:8081/repository/maven-public")) {
+            r.metadataSources { mavenPom(); artifact() }
+        }
+    }
+}
+gradle.settingsEvaluated { settings ->
+    allowHttp(settings.pluginManagement.repositories)
+    allowHttp(settings.buildscript.repositories)
+    forcePom(settings.pluginManagement.repositories)
+    forcePom(settings.buildscript.repositories)
+}
+gradle.beforeProject { p ->
+    allowHttp(p.buildscript.repositories)
+    allowHttp(p.repositories)
+    forcePom(p.buildscript.repositories)
+    forcePom(p.repositories)
+}
+REDOOP_GRADLE_EOF
+
+./gradlew -I .redoop-ci-gradle-allow-insecure.gradle -PscalaVersion=${SCALA_VERSION} clean releaseTarGz -x signArchives
+
 
 rm -rf build
 mkdir build
