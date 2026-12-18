@@ -183,6 +183,9 @@ BuildRequires: fuse-devel, fuse
 Requires: coreutils, /usr/sbin/useradd, /usr/sbin/usermod, /sbin/chkconfig, /sbin/service, bigtop-utils >= 0.7, %{zookeeper_pkg_name} >= 3.4.0
 Requires: psmisc, %{netcat_package}
 Requires: openssl-devel
+# The 9.2.0 BIGTOP 3.3.0 stack defaults the Hadoop family to Java 8 at
+# /usr/lib/jvm/jre-1.8.0-openjdk; make the runtime an install-time prerequisite.
+Requires: java-1.8.0-openjdk-headless
 # Sadly, Sun/Oracle JDK in RPM form doesn't provide libjvm.so, which means we have
 # to set AutoReq to no in order to minimize confusion. Not ideal, but seems to work.
 # I wish there was a way to disable just one auto dependency (libjvm.so)
