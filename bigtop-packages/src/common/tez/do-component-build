@@ -32,6 +32,7 @@ BUILD_TEZ_OPTS="clean package \
 -Dtar -Dhadoop.version=${HADOOP_VERSION} \
 -Phadoop28 \
 -Paws \
+-Dallow.root.build=true \
 -DskipTests"
 
 mvn ${BUILD_TEZ_OPTS} "$@"
