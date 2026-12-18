@@ -71,6 +71,13 @@ gradle.beforeProject { p ->
 }
 REDOOP_GRADLE_EOF
 
+# Use a locally pre-seeded Gradle distribution when available.  The CI proxy
+# occasionally truncates the ~150 MB wrapper download; this fallback keeps the
+# Kafka build deterministic without changing the network path when absent.
+if [ -f /bigtop/gradle-7.3.3-all.zip ]; then
+  sed -i 's#^distributionUrl=.*#distributionUrl=file\:///bigtop/gradle-7.3.3-all.zip#' gradle/wrapper/gradle-wrapper.properties
+fi
+
 ./gradlew -I .redoop-ci-gradle-allow-insecure.gradle -PscalaVersion=${SCALA_VERSION} clean releaseTarGz -x signArchives
 
 
