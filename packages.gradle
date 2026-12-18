@@ -113,7 +113,10 @@ def getPkgNameSuffix(component, type) {
 }
 
 def getParentDir(bigtopBaseVersion, type) {
-    def defaultParentDirValue = type.equalsIgnoreCase("deb") ? "" : "%{nil}"
+    // Redoop 9.2.0: RPMs default to /opt/redoop/<bigtopBaseVersion> unless
+    // the caller supplies -PparentDir explicitly.  Debian builds retain the
+    // upstream unset default.
+    def defaultParentDirValue = type.equalsIgnoreCase("deb") ? "" : "/opt/redoop"
     def parentDir = project.hasProperty("parentDir") ? project.property('parentDir') : defaultParentDirValue
     if (parentDir && parentDir != "%{nil}") {
         parentDir = "${parentDir}/${bigtopBaseVersion}"
