@@ -15,10 +15,16 @@
 
 %define lib_dir              /usr/lib/bigtop-select
 %define bin_dir              /usr/bin
-%define default_parent_dir   /usr/bigtop/%{bigtop_base_version}
+%define default_parent_dir   /opt/redoop/%{bigtop_base_version}
 %if "%{parent_dir}" != ""
 %define default_parent_dir   %{parent_dir}
 %endif
+# Redoop 9.2.0 exposes stack version 9.2.0 while the BIGTOP payload keeps
+# bigtop_base_version 3.3.0.  This compatibility alias lets Ambari's
+# stack-select/conf-select resolve the REDOOP 9.2.0 stack to the real
+# /opt/redoop/3.3.0 tree.
+%define redoop_stack_version 9.2.0
+%define redoop_compat_dir /opt/redoop/%{redoop_stack_version}
 
 Name: bigtop-select
 Version: %{bigtop_select_version}
@@ -66,6 +72,12 @@ bash %{SOURCE0} \
   --prefix=${RPM_BUILD_ROOT} \
   --parent-dir=%{default_parent_dir} \
   --bigtop-base-version=%{bigtop_base_version}
+# Create the compatibility alias only when the real tree is not already
+# installed at that version name (guards against a future real 9.2.0 tree).
+if [ ! -e "${RPM_BUILD_ROOT}%{redoop_compat_dir}" ]; then
+  mkdir -p "${RPM_BUILD_ROOT}/opt/redoop"
+  ln -s %{default_parent_dir} "${RPM_BUILD_ROOT}%{redoop_compat_dir}"
+fi
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -77,6 +89,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %{lib_dir}
 %{default_parent_dir}
+%{redoop_compat_dir}
 
 %changelog
 
