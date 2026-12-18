@@ -1,0 +1,24 @@
+diff --git a/ql/src/java/org/apache/hadoop/hive/ql/exec/tez/DagUtils.java b/ql/src/java/org/apache/hadoop/hive/ql/exec/tez/DagUtils.java
+index 0e75f6e..a2eee53 100644
+--- a/ql/src/java/org/apache/hadoop/hive/ql/exec/tez/DagUtils.java
++++ b/ql/src/java/org/apache/hadoop/hive/ql/exec/tez/DagUtils.java
+@@ -1259,7 +1259,18 @@ public class DagUtils {
+     // Removing job credential entry/ cannot be set on the tasks
+     conf.unset("mapreduce.job.credentials.binary");
+ 
+-    hiveConf.stripHiddenConfigurations(conf);
++    // HIVE-14848: keep hidden configurations so Tez tasks can use credentials
++    // (for example S3A credentials). Tell MR/Tez to redact them from the
++    // UI/history instead of stripping them before submission.
++    String hiddenList = conf.get(HiveConf.ConfVars.HIVE_CONF_HIDDEN_LIST.varname);
++    if (hiddenList != null && !hiddenList.isEmpty()) {
++      String redactedProperties = conf.get("mapreduce.job.redacted-properties");
++      if (redactedProperties == null || redactedProperties.isEmpty()) {
++        conf.set("mapreduce.job.redacted-properties", hiddenList);
++      } else {
++        conf.set("mapreduce.job.redacted-properties", redactedProperties + "," + hiddenList);
++      }
++    }
+     return conf;
+   }
+ 
