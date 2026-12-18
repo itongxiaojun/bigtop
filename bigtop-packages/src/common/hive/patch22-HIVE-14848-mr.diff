@@ -1,0 +1,24 @@
+diff --git a/ql/src/java/org/apache/hadoop/hive/ql/exec/mr/ExecDriver.java b/ql/src/java/org/apache/hadoop/hive/ql/exec/mr/ExecDriver.java
+index 7ff8ddc..b5e4b11 100644
+--- a/ql/src/java/org/apache/hadoop/hive/ql/exec/mr/ExecDriver.java
++++ b/ql/src/java/org/apache/hadoop/hive/ql/exec/mr/ExecDriver.java
+@@ -187,7 +187,18 @@ public class ExecDriver extends Task<MapredWork> implements Serializable, Hadoop
+     initializeFiles("tmpfiles", getResource(conf, SessionState.ResourceType.FILE));
+     initializeFiles("tmparchives", getResource(conf, SessionState.ResourceType.ARCHIVE));
+ 
+-    conf.stripHiddenConfigurations(job);
++    // HIVE-14848: keep hidden configurations in the job so tasks can use
++    // credentials (for example S3A credentials). Tell MR to redact them from
++    // the UI/history instead of stripping them before submission.
++    String hiddenList = job.get(HiveConf.ConfVars.HIVE_CONF_HIDDEN_LIST.varname);
++    if (hiddenList != null && !hiddenList.isEmpty()) {
++      String redactedProperties = job.get("mapreduce.job.redacted-properties");
++      if (redactedProperties == null || redactedProperties.isEmpty()) {
++        job.set("mapreduce.job.redacted-properties", hiddenList);
++      } else {
++        job.set("mapreduce.job.redacted-properties", redactedProperties + "," + hiddenList);
++      }
++    }
+     this.jobExecHelper = new HadoopJobExecHelper(job, console, this, this);
+   }
+ 

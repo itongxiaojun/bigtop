@@ -99,6 +99,7 @@ Source15: hive-webhcat-server.svc
 Source16: hive-hcatalog-server.default
 Source17: hive-webhcat-server.default
 Source18: bigtop.bom
+Source19: iceberg-hive-runtime-1.6.1.jar
 #BIGTOP_PATCH_FILES
 Requires: %{hadoop_pkg_name}-client, bigtop-utils >= 0.7, %{zookeeper_pkg_name}, %{name}-jdbc = %{version}-%{release}
 Conflicts: %{hadoop_pkg_name}-hive
@@ -295,6 +296,10 @@ cp $RPM_SOURCE_DIR/hive-site.xml .
 %__ln_s  %{usr_lib_zookeeper}/zookeeper.jar  $RPM_BUILD_ROOT/%{usr_lib_hive}/lib/
 %__ln_s  %{usr_lib_hbase}/hbase-common.jar %{usr_lib_hbase}/hbase-client.jar %{usr_lib_hbase}/hbase-hadoop-compat.jar %{usr_lib_hbase}/hbase-hadoop2-compat.jar $RPM_BUILD_ROOT/%{usr_lib_hive}/lib/
 %__ln_s  %{usr_lib_hbase}/hbase-procedure.jar %{usr_lib_hbase}/hbase-protocol.jar %{usr_lib_hbase}/hbase-server.jar $RPM_BUILD_ROOT/%{usr_lib_hive}/lib/
+
+# Keep the Hive Iceberg runtime in the Hive lib directory. It is supplied by
+# the CI build from the Nexus Maven mirror (not committed to the source tree).
+%__install -m 0644 $RPM_SOURCE_DIR/iceberg-hive-runtime-1.6.1.jar $RPM_BUILD_ROOT/%{usr_lib_hive}/lib/iceberg-hive-runtime-1.6.1.jar
 
 # Workaround for BIGTOP-583
 %__rm -f $RPM_BUILD_ROOT/%{usr_lib_hive}/lib/slf4j-log4j12-*.jar
