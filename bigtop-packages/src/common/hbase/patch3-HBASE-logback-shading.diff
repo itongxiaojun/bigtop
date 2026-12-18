@@ -1,0 +1,30 @@
+--- a/hbase-shaded/pom.xml
++++ b/hbase-shaded/pom.xml
+@@ -111,6 +111,7 @@
+                                              hadoop-including module -->
+                     <exclude>org.apache.hbase:hbase-resource-bundle</exclude>
+                     <exclude>org.slf4j:*</exclude>
++                    <exclude>ch.qos.logback:*</exclude>
+                     <exclude>com.google.code.findbugs:*</exclude>
+                     <exclude>com.github.stephenc.findbugs:*</exclude>
+                     <exclude>com.github.spotbugs:*</exclude>
+--- a/hbase-shaded/hbase-shaded-client/pom.xml
++++ b/hbase-shaded/hbase-shaded-client/pom.xml
+@@ -77,6 +77,7 @@
+                   <!-- The rest of these should be kept in sync with the parent pom -->
+                   <exclude>org.apache.hbase:hbase-resource-bundle</exclude>
+                   <exclude>org.slf4j:*</exclude>
++                  <exclude>ch.qos.logback:*</exclude>
+                   <exclude>com.google.code.findbugs:*</exclude>
+                   <exclude>com.github.stephenc.findbugs:*</exclude>
+                   <exclude>com.github.spotbugs:*</exclude>
+--- a/hbase-shaded/hbase-shaded-testing-util/pom.xml
++++ b/hbase-shaded/hbase-shaded-testing-util/pom.xml
+@@ -160,6 +160,7 @@
+                   <!-- The rest of these should be kept in sync with the parent pom -->
+                   <exclude>org.apache.hbase:hbase-resource-bundle</exclude>
+                   <exclude>org.slf4j:*</exclude>
++                  <exclude>ch.qos.logback:*</exclude>
+                   <exclude>com.google.code.findbugs:*</exclude>
+                   <exclude>com.github.stephenc.findbugs:*</exclude>
+                   <exclude>com.github.spotbugs:*</exclude>
