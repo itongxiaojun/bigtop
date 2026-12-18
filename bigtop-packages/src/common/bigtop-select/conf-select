@@ -34,7 +34,7 @@ packages = ("hadoop", "hbase", "hive", "hive-hcatalog",
             "kafka", "spark", "tez",
             "zookeeper", "zeppelin", "flink", "solr", "ranger-admin", "ranger-usersync", "ranger-tagsync")
 ''' conf link
-/opt/redoop/3.3.0/usr/lib/${pname}/conf -> /etc/${pname}/conf -> /etc/alternatives/${pname}-conf -> /opt/redoop/3.3.0/etc/${pname}/conf.dist.0
+/opt/redoop/9.2.0/usr/lib/${pname}/conf -> /etc/${pname}/conf -> /etc/alternatives/${pname}-conf -> /opt/redoop/9.2.0/etc/${pname}/conf.dist.0
 '''
 
 
@@ -59,7 +59,7 @@ Commands:
 def chkPkg(sver, pname):
     '''
     checks package name against the package tuple, check if the package directory exists and returns True
-    e.g. /opt/redoop/3.3.0/usr/lib/zookeeper
+    e.g. /opt/redoop/9.2.0/usr/lib/zookeeper
     '''
     pkgdir = os.path.join(root, sver, lib_root, pname)
     if not os.path.isdir(pkgdir) or pname not in packages:
@@ -71,7 +71,7 @@ def chkPkg(sver, pname):
 def chksVer(sver):
     '''
     returns True if the stack version number exists
-    e.g. /opt/redoop/3.3.0/usr/lib
+    e.g. /opt/redoop/9.2.0/usr/lib
     '''
     if not os.path.isdir(os.path.join(root, sver, lib_root)):
         print(sver + " Incorrect stack version")
@@ -81,7 +81,7 @@ def chksVer(sver):
 
 def chkPath(pname, sver, cver, method):
     '''
-    e.g. /opt/redoop/3.3.0/etc/zookeeper/conf.dist.0
+    e.g. /opt/redoop/9.2.0/etc/zookeeper/conf.dist.0
     '''
     confpath = os.path.join(root, sver, vconfroot, pname, vconf_name)
     if cver:
@@ -108,7 +108,7 @@ def check(sver, pname, cver, method):
 def drcrtConfDir(pname, sver, cver):
     '''
     # Not really executing
-    # e.g. /opt/redoop/3.3.0/etc/zookeeper/conf.dist.0
+    # e.g. /opt/redoop/9.2.0/etc/zookeeper/conf.dist.0
     '''
     chksVer(sver)
     chkPkg(sver, pname)
@@ -121,7 +121,7 @@ def drcrtConfDir(pname, sver, cver):
 
 def crtConfDir(pname, sver, cver):
     '''
-    e.g. /opt/redoop/3.3.0/etc/zookeeper/conf.dist.0
+    e.g. /opt/redoop/9.2.0/etc/zookeeper/conf.dist.0
     '''
     path = os.path.join(root, sver, vconfroot, pname, vconf_name)
     check(sver, pname, cver, "create")
@@ -144,7 +144,7 @@ def drsetConfDir(pname, sver):
     chksVer(sver)
     chkPkg(sver, pname)
     for confmapkey, confmapval in confmap.items():
-        # e.g. /opt/redoop/3.3.0/usr/lib/hive/conf
+        # e.g. /opt/redoop/9.2.0/usr/lib/hive/conf
         confdir = os.path.join(root, sver, lib_root, pname, confmapval)
         if os.path.exists(confdir) and os.path.islink(confdir):
             print(confdir)
@@ -155,15 +155,15 @@ def drsetConfDir(pname, sver):
 
 def setConfDir(pname, sver, cver):
     '''
-    e.g. /opt/redoop/3.3.0/usr/lib/zookeeper/conf -> /etc/zookeeper/conf -> /opt/redoop/3.3.0/etc/zookeeper/conf.dist.0
+    e.g. /opt/redoop/9.2.0/usr/lib/zookeeper/conf -> /etc/zookeeper/conf -> /opt/redoop/9.2.0/etc/zookeeper/conf.dist.0
     '''
     check(sver, pname, cver, "set")
     for confmapkey, confmapval in confmap.items():
-        # e.g. /opt/redoop/3.3.0/etc/zookeeper/conf.dist.0
+        # e.g. /opt/redoop/9.2.0/etc/zookeeper/conf.dist.0
         path = os.path.join(root, sver, vconfroot, confmapkey, vconf_name)
         if cver:
             path = os.path.join(root, sver, vconfroot, confmapkey, vconf_name+'.'+cver)
-        # e.g. /opt/redoop/3.3.0/usr/lib/zookeeper/conf
+        # e.g. /opt/redoop/9.2.0/usr/lib/zookeeper/conf
         confdir = os.path.join(root, sver, lib_root, pname, confmapval)
 
         if os.path.exists(confdir) and not os.path.islink(confdir):
