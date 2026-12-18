@@ -575,6 +575,18 @@ env HADOOP_VERSION=%{hadoop_base_version} bash %{SOURCE2} \
 
 # Forcing Zookeeper dependency to be on the packaged jar
 %__ln_s -f %{usr_lib_zookeeper}/zookeeper.jar $RPM_BUILD_ROOT/%{usr_lib_hadoop}/lib/zookeeper-[[:digit:]]*.jar
+
+# Put the S3A client jars from tools/lib onto the default Hadoop classpath.
+# These symlinks are owned by this RPM so YARN containers and Hive do not
+# depend on manually copied jars in hadoop/lib.
+for aws_jar in \
+  "$RPM_BUILD_ROOT%{usr_lib_hadoop}/tools/lib/hadoop-aws-%{hadoop_base_version}.jar" \
+  "$RPM_BUILD_ROOT%{usr_lib_hadoop}/tools/lib/aws-java-sdk-bundle-"*.jar; do
+  test -f "$aws_jar" || { echo "missing AWS jar for default classpath: $aws_jar" >&2; exit 1; }
+  aws_base="$(basename "$aws_jar")"
+  %__ln_s -f "%{usr_lib_hadoop}/tools/lib/$aws_base" "$RPM_BUILD_ROOT%{usr_lib_hadoop}/lib/$aws_base"
+done
+
 # Workaround for BIGTOP-583
 %__rm -f $RPM_BUILD_ROOT/%{usr_lib_hadoop}-*/lib/slf4j-log4j12-*.jar
 
