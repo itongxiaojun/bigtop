@@ -1,4 +1,4 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 #
 # Licensed to the Apache Software Foundation (ASF) under one
 # or more contributor license agreements.  See the NOTICE file
@@ -35,49 +35,101 @@ spark_wrapper_scripts = ["run-example", "pyspark", "spark-class", "sparkR", "spa
 
 # The packages and where in the release they should point to
 leaves = {
-           "hadoop-client": "hadoop",
-           "hadoop-hdfs-client": "hadoop-hdfs",
-           "hadoop-hdfs-datanode": "hadoop-hdfs",
-           "hadoop-hdfs-journalnode": "hadoop-hdfs",
-           "hadoop-hdfs-namenode": "hadoop-hdfs",
-           "hadoop-hdfs-secondarynamenode": "hadoop-hdfs",
-           "hadoop-hdfs-zkfc": "hadoop-hdfs",
-           "hadoop-yarn-client": "hadoop-yarn",
-           "hadoop-yarn-resourcemanager": "hadoop-yarn",
-           "hadoop-yarn-nodemanager": "hadoop-yarn",
-           "hadoop-mapreduce-client": "hadoop-mapreduce",
-           "hadoop-mapreduce-historyserver": "hadoop-mapreduce",
-           "hbase-client": "hbase",
-           "hbase-master": "hbase",
-           "hbase-regionserver": "hbase",
-           "tez-client": "tez",
-           "hive-client": "hive",
-           "hive-metastore": "hive",
-           "hive-server2": "hive",
-           "hive-webhcat": "hive-hcatalog",
-           "kafka-broker": "kafka",
-           "phoenix-client": "phoenix",
-           "phoenix-server": "phoenix",
-           "zeppelin-server": "zeppelin",
-           "zookeeper-client": "zookeeper",
-           "zookeeper-server": "zookeeper",
-           "solr-server" : "solr",
-           "flink-client" : "flink",
-           "flink-historyserver" : "flink",
-           "spark-client" : "spark",
-           "spark-thriftserver" : "spark",
-           "spark-historyserver" : "spark",
-           "ranger-admin" : "ranger-admin",
-           "ranger-usersync" : "ranger-usersync",
-           "ranger-tagsync" : "ranger-tagsync",
-           "alluxio": "alluxio",
-           "alluxio-master": "alluxio",
-           "alluxio-worker": "alluxio"
+            "hadoop-client": "hadoop",
+            "hadoop-hdfs-client": "hadoop-hdfs",
+            "hadoop-hdfs-datanode": "hadoop-hdfs",
+            "hadoop-hdfs-journalnode": "hadoop-hdfs",
+            "hadoop-hdfs-namenode": "hadoop-hdfs",
+            "hadoop-hdfs-secondarynamenode": "hadoop-hdfs",
+            "hadoop-hdfs-zkfc": "hadoop-hdfs",
+            "hadoop-yarn-client": "hadoop-yarn",
+            "hadoop-yarn-resourcemanager": "hadoop-yarn",
+            "hadoop-yarn-nodemanager": "hadoop-yarn",
+            "hadoop-mapreduce-client": "hadoop-mapreduce",
+            "hadoop-mapreduce-historyserver": "hadoop-mapreduce",
+            "hadoop-yarn-timelineserver": "hadoop-yarn",
+            "hadoop-yarn-timelinereader": "hadoop-yarn",
+            "hadoop-yarn-registrydns": "hadoop-yarn",
+            "hbase-client": "hbase",
+            "hbase-master": "hbase",
+            "hbase-regionserver": "hbase",
+            "livy-client": "livy",
+            "livy-server": "livy",
+            "livy2-client": "livy2",
+            "livy2-server": "livy2",
+            "tez-client": "tez",
+            "hive-client": "hive",
+            "hive-metastore": "hive",
+            "hive-server2": "hive",
+            "hive-webhcat": "hive-hcatalog",
+            "kafka-broker": "kafka",
+            "pulsar": "pulsar",
+            "pulsar-broker": "pulsar",
+            "pulsar-bookkeeper": "pulsar",
+            "pulsar-client": "pulsar",
+            "phoenix-client": "phoenix",
+            "phoenix-server": "phoenix",
+            "zeppelin-server": "zeppelin",
+            "zookeeper-client": "zookeeper",
+            "zookeeper-server": "zookeeper",
+            "solr-server" : "solr",
+            "flink-client" : "flink",
+            "flink-historyserver" : "flink",
+            "spark-client" : "spark",
+            "spark-thriftserver" : "spark",
+            "spark-historyserver" : "spark",
+            "ranger-admin" : "ranger-admin",
+            "ranger-kms" : "ranger-kms",
+            "ranger-usersync" : "ranger-usersync",
+            "ranger-tagsync" : "ranger-tagsync",
+            "knox-server": "knox",
+            "kyuubi-server": "kyuubi",
+            "alluxio": "alluxio",
+            "alluxio-master": "alluxio",
+            "alluxio-worker": "alluxio",
+            "trino": "trino",
+            "trino-cli": "trino-cli",
+            "celeborn": "celeborn",
+            "celeborn-master": "celeborn",
+            "celeborn-worker": "celeborn",
+            "celeborn-client": "celeborn",
+            "sqoop": "sqoop",
+            "kudu": "kudu",
+            "kudu-master": "kudu",
+            "kudu-tserver": "kudu",
+            "doris-fe": "doris-fe",
+            "doris-fe-observer": "doris-fe",
+            "doris-be": "doris-be",
+            "doris-hdfs_broker": "doris-hdfs_broker",
+            "doris-client": "doris-client",
+            "impala": "impala",
+            "impala-client": "impala",
+            "impala-shell": "impala-shell",
+            "seatunnel": "seatunnel",
+            "seatunnel-server": "seatunnel",
+            "seatunnel-client": "seatunnel",
+            "seatunnel-web": "seatunnel-web",
+            "dolphin-master": "dolphinscheduler",
+            "dolphin-worker": "dolphinscheduler",
+            "dolphin-alert": "dolphinscheduler",
+            "dolphin-api": "dolphinscheduler",
+            "dolphinscheduler": "dolphinscheduler",
+            "superset": "superset",
+            "cloudbeaver" : "cloudbeaver",
+            "nightingale" : "nightingale",
+            "categraf" : "categraf",
+            "victoriametrics": "victoriametrics",
+            "juicefs": "juicefs",
+            "juicefs-client": "juicefs",
+            "starrocks-fe": "starrocks-fe",
+            "starrocks-fe-observer": "starrocks-fe",
+            "starrocks-be": "starrocks-be",
+            "starrocks-broker": "starrocks-broker"
 }
 
 # Define the aliases and the list of leaves they correspond to
 aliases = {
-  "all": leaves.keys(),
+  "all": list(leaves.keys()),
   "client" : ["hadoop-client",
               "hbase-client",
               "tez-client",
@@ -85,6 +137,10 @@ aliases = {
               "phoenix-client",
               "zookeeper-client",
               "flink-client",
+              "impala-shell",
+              "doris-client",
+              "seatunnel-client",
+              "pulsar-client",
               "spark-client"],
   "hadoop-hdfs-server": ["hadoop-hdfs-datanode",
                          "hadoop-hdfs-journalnode",
@@ -93,7 +149,10 @@ aliases = {
                          "hadoop-hdfs-secondarynamenode"],
   "hadoop-mapreduce-server": ["hadoop-mapreduce-historyserver"],
   "hadoop-yarn-server": ["hadoop-yarn-resourcemanager",
-                         "hadoop-yarn-nodemanager"],
+                         "hadoop-yarn-nodemanager",
+                         "hadoop-yarn-timelineserver",
+                         "hadoop-yarn-timelinereader",
+                         "hadoop-yarn-registrydns"],
   "hive-server": ["hive-metastore",
                   "hive-server2",
                   "hive-webhcat"],
@@ -105,6 +164,10 @@ locked_contexts = {
                     ("hadoop-mapreduce-client", "hadoop-mapreduce"),
                     ("hive-client", "hive"),
                     ("tez-client", "tez"),
+                    ("kyuubi-client", "kyuubi"),
+                    ("impala-shell", "impala-shell"),
+                    ("doris-client", "doris"),
+                    ("seatunnel-client", "seatunnel"),
                     ("spark-client", "spark")]
 }
 
@@ -122,10 +185,17 @@ command_symlinks = {
   "zookeeper-server" : "zookeeper-server/../../bin/zookeeper-server",
   "zookeeper-server-cleanup" : "zookeeper-server/../../bin/zookeeper-server-cleanup",
   "zookeeper-server-initialize" : "zookeeper-server/../../bin/zookeeper-server-initialize",
+  "ranger-admin-start" : "ranger-admin/ews/ranger-admin-start",
+  "ranger-admin-stop" : "ranger-admin/ews/ranger-admin-stop",
+  "ranger-kms" : "ranger-kms/ranger-kms",
   "kafka-console-consumer.sh" : "kafka-broker/../../bin/kafka-console-consumer.sh",
   "kafka-console-producer.sh" : "kafka-broker/../../bin/kafka-console-producer.sh",
   "kafka-run-class.sh" : "kafka-broker/../../bin/kafka-run-class.sh",
   "kafka-topics.sh" : "kafka-broker/../../bin/kafka-topics.sh",
+  "pulsar" : "pulsar-client/../../bin/pulsar",
+  "pulsar-admin" : "pulsar-client/../../bin/pulsar-admin",
+  "pulsar-client" : "pulsar-client/../../bin/pulsar-client",
+  "pulsar-perf" : "pulsar-client/../../bin/pulsar-perf",
   "solrctl" : "solr-server/../../bin/solrctl",
   "flink" : "flink-client/../../bin/flink",
   "find-spark-home" : "spark-client/../../bin/find-spark-home",
@@ -135,14 +205,32 @@ command_symlinks = {
   "spark-sql" : "spark-client/../../bin/spark-sql",
   "spark-submit" : "spark-client/../../bin/spark-submit",
   "pyspark" : "spark-client/../../bin/pyspark",
-  "alluxio" : "alluxio/bin/alluxio"
+  "alluxio" : "alluxio/bin/alluxio",
+  "sqoop" : "sqoop/bin/sqoop",
+  "sqoop-codegen" : "sqoop/bin/sqoop-codegen",
+  "sqoop-create-hive-table" : "sqoop/bin/sqoop-create-hive-table",
+  "sqoop-eval" : "sqoop/bin/sqoop-eval",
+  "sqoop-export" : "sqoop/bin/sqoop-export",
+  "sqoop-help" : "sqoop/bin/sqoop-help",
+  "sqoop-import" : "sqoop/bin/sqoop-import",
+  "sqoop-import-all-tables" : "sqoop/bin/sqoop-import-all-tables",
+  "sqoop-job" : "sqoop/bin/sqoop-job",
+  "sqoop-list-databases" : "sqoop/bin/sqoop-list-databases",
+  "sqoop-list-tables" : "sqoop/bin/sqoop-list-tables",
+  "sqoop-merge" : "sqoop/bin/sqoop-merge",
+  "sqoop-version" : "sqoop/bin/sqoop-version",
+  "impala-shell" : "impala-shell/bin/impala-shell",
+  "doris" : "doris-client/bin/doris",
+  "seatunnel.sh" : "seatunnel-client/bin/seatunnel.sh",
+  "kudu" : "kudu/bin/kudu",
+  "juicefs" : "juicefs/bin/juicefs",
 }
 
 
 # Given a package or alias name, get the full list of packages
 def getPackages( name ):
   if name == None:
-    return leaves.keys()
+    return list(leaves.keys())
   if name in aliases:
     return aliases[name]
   if name in leaves:
@@ -169,12 +257,12 @@ def listPackages( packages ):
 
 # Print the avaialable package names
 def printPackages():
-  packages = leaves.keys()
+  packages = list(leaves.keys())
   packages.sort()
   print("Packages:")
   for pkg in packages:
      print(" " + pkg)
-  groups = aliases.keys()
+  groups = list(aliases.keys())
   groups.sort()
   print("Aliases:")
   for pkg in groups:
@@ -182,7 +270,7 @@ def printPackages():
 
 #Print whether given package is supported or not
 def isSupportedPacakge(package):
-    packages = leaves.keys()
+    packages = list(leaves.keys())
     if package in packages:
       print("%s" % package)
     else:
@@ -200,7 +288,7 @@ def printVersions():
         print("ERROR: Unexpected file/directory found in %s: %s" % (root, f))
         sys.exit(1)
 
-  keys = result.keys()
+  keys = list(result.keys())
   keys.sort()
   for k in keys:
      print(result[k])
