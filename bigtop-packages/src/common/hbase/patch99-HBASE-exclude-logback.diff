@@ -2689,7 +2689,7 @@
              </exclusions>
            </dependency>
            <dependency>
-@@ -3532,24 +3652,62 @@
+@@ -3516,24 +3636,62 @@
                  <groupId>org.slf4j</groupId>
                  <artifactId>slf4j-reload4j</artifactId>
                </exclusion>
@@ -2752,9 +2752,9 @@
            </dependency>
          </dependencies>
        </dependencyManagement>
-@@ -3651,6 +3809,14 @@
-                 <groupId>org.openlabtesting.leveldbjni</groupId>
-                 <artifactId>leveldbjni-all</artifactId>
+@@ -3627,6 +3785,14 @@
+                 <groupId>org.slf4j</groupId>
+                 <artifactId>slf4j-reload4j</artifactId>
                </exclusion>
 +              <exclusion>
 +                <groupId>ch.qos.logback</groupId>
@@ -2767,10 +2767,10 @@
              </exclusions>
            </dependency>
            <dependency>
-@@ -3682,6 +3848,14 @@
+@@ -3666,6 +3832,14 @@
                <exclusion>
-                 <groupId>log4j</groupId>
-                 <artifactId>log4j</artifactId>
+                 <groupId>org.slf4j</groupId>
+                 <artifactId>slf4j-reload4j</artifactId>
 +              </exclusion>
 +              <exclusion>
 +                <groupId>ch.qos.logback</groupId>
@@ -2783,8 +2783,8 @@
              </exclusions>
            </dependency>
 @@ -3716,6 +3890,14 @@
-                 <groupId>log4j</groupId>
-                 <artifactId>log4j</artifactId>
+                 <groupId>org.openlabtesting.leveldbjni</groupId>
+                 <artifactId>leveldbjni-all</artifactId>
                </exclusion>
 +              <exclusion>
 +                <groupId>ch.qos.logback</groupId>
@@ -2872,7 +2872,7 @@
              </exclusions>
            </dependency>
            <dependency>
-@@ -4060,6 +4282,14 @@
+@@ -4052,6 +4274,14 @@
                <exclusion>
                  <groupId>org.slf4j</groupId>
                  <artifactId>slf4j-reload4j</artifactId>
@@ -2887,7 +2887,7 @@
                </exclusion>
              </exclusions>
            </dependency>
-@@ -4155,17 +4385,45 @@
+@@ -4131,17 +4361,45 @@
                  <groupId>org.slf4j</groupId>
                  <artifactId>slf4j-reload4j</artifactId>
                </exclusion>
@@ -2933,9 +2933,9 @@
            </dependency>
            <!-- This was marked as test dep in earlier pom, but was scoped compile.
             Where do we actually need it? -->
-@@ -4225,6 +4483,14 @@
-                 <groupId>log4j</groupId>
-                 <artifactId>log4j</artifactId>
+@@ -4217,6 +4475,14 @@
+                 <groupId>org.openlabtesting.leveldbjni</groupId>
+                 <artifactId>leveldbjni-all</artifactId>
                </exclusion>
 +             <exclusion>
 +               <groupId>ch.qos.logback</groupId>
@@ -2949,8 +2949,8 @@
            </dependency>
            <dependency>
 @@ -4241,18 +4507,46 @@
-                 <groupId>log4j</groupId>
-                 <artifactId>log4j</artifactId>
+                 <groupId>org.slf4j</groupId>
+                 <artifactId>slf4j-reload4j</artifactId>
                </exclusion>
 +              <exclusion>
 +                <groupId>ch.qos.logback</groupId>
