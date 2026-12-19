@@ -1,0 +1,10 @@
+--- a/build.gradle
++++ b/build.gradle
+@@ -859,6 +859,7 @@
+       implementation libs.dropwizardMetrics
+       exclude module: 'slf4j-log4j12'
+       exclude module: 'log4j'
++      exclude group: 'ch.qos.logback'
+     }
+     // ZooKeeperMain depends on commons-cli but declares the dependency as `provided`
+     implementation libs.commonsCli

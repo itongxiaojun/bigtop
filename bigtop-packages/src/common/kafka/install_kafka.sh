@@ -160,6 +160,13 @@ rm -rf ${PREFIX}/${LIB_DIR}/config
 rm -rf ${PREFIX}/${LIB_DIR}/libs/kafka_*source*
 rm -rf ${PREFIX}/${LIB_DIR}/libs/kafka_*javadoc*
 rm -rf ${PREFIX}/${LIB_DIR}/libs/kafka_*scaladoc*
+# Keep a single SLF4J binding (reload4j) in Kafka libs; logback otherwise wins.
+rm -f ${PREFIX}/${LIB_DIR}/libs/logback-classic-*.jar \
+      ${PREFIX}/${LIB_DIR}/libs/logback-core-*.jar
+if [ -n "$(find ${PREFIX}/${LIB_DIR}/libs -maxdepth 1 -name 'logback-*.jar' -print -quit)" ]; then
+  echo "ERROR: logback jars still present in kafka libs" >&2
+  exit 1
+fi
 rm -rf ${PREFIX}/${LIB_DIR}/bin/windows
 
 chmod 755 $PREFIX/$LIB_DIR/bin/*

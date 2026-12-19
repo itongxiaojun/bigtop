@@ -592,6 +592,13 @@ done
 
 # Workaround for BIGTOP-583
 %__rm -f $RPM_BUILD_ROOT/%{usr_lib_hadoop}-*/lib/slf4j-log4j12-*.jar
+# Avoid multiple SLF4J bindings (logback vs reload4j) in the Hadoop packages.
+%__rm -f $RPM_BUILD_ROOT/%{usr_lib_hadoop}*/lib/logback-classic-*.jar \
+         $RPM_BUILD_ROOT/%{usr_lib_hadoop}*/lib/logback-core-*.jar
+if [ -n "$(find $RPM_BUILD_ROOT/%{usr_lib_hadoop}* -name 'logback-*.jar' -print -quit 2>/dev/null)" ]; then
+  echo "ERROR: logback jars still present in hadoop libs" >&2
+  exit 1
+fi
 
 # Init.d scripts
 %__install -d -m 0755 $RPM_BUILD_ROOT/%{initd_dir}/

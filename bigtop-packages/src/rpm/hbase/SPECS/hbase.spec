@@ -338,6 +338,13 @@ done
 
 # Pull zookeeper and hadoop from their packages
 rm -f $RPM_BUILD_ROOT/%{usr_lib_hbase}/lib/{hadoop,zookeeper,slf4j-log4j12-}*.jar
+# Keep a single SLF4J binding (reload4j); logback jars otherwise win over reload4j.
+rm -f $RPM_BUILD_ROOT/%{usr_lib_hbase}/lib/logback-classic-*.jar \
+      $RPM_BUILD_ROOT/%{usr_lib_hbase}/lib/logback-core-*.jar
+if [ -n "$(find $RPM_BUILD_ROOT/%{usr_lib_hbase} -name 'logback-*.jar' -print -quit 2>/dev/null)" ]; then
+  echo "ERROR: logback jars still present in hbase libs" >&2
+  exit 1
+fi
 ln -f -s %{usr_lib_zookeeper}/zookeeper.jar $RPM_BUILD_ROOT/%{usr_lib_hbase}/lib
 
 ln -f -s %{usr_lib_hadoop}/client/hadoop-annotations.jar $RPM_BUILD_ROOT/%{usr_lib_hbase}/lib
