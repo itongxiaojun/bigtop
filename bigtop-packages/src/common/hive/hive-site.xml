@@ -39,4 +39,24 @@
   <description>Driver class name for a JDBC metastore</description>
 </property>
 
+
+<!-- Iceberg Hive runtime support: ship the Iceberg Hive runtime and the
+     Hive metastore client's fb303/thrift jars with every Hive MR job so the
+     Iceberg OutputCommitter can commit from the MR ApplicationMaster.
+     The hive-site.xml placeholder @HIVE_LIB_DIR@ is substituted by
+     install_hive.sh with the installed Hive library directory. -->
+<property>
+  <name>hive.aux.jars.path</name>
+  <value>file://@HIVE_LIB_DIR@/hive-hcatalog-core.jar,file://@HIVE_LIB_DIR@/iceberg-hive-runtime-1.6.1.jar,file://@HIVE_LIB_DIR@/libfb303-0.9.3.jar,file://@HIVE_LIB_DIR@/libthrift-0.9.3.jar</value>
+</property>
+
+<!-- Hive 3.1.3 + Iceberg 1.6.1: the MR commit path otherwise requests an
+     exclusive HMS lock while the Hive query still holds its table lock and
+     waits until timeout. Disable the Iceberg HMS lock by default; HMS
+     optimistic commit is still used. -->
+<property>
+  <name>iceberg.engine.hive.lock-enabled</name>
+  <value>false</value>
+</property>
+
 </configuration>

@@ -183,7 +183,9 @@ do
   mv $PREFIX/$ETC_HIVE/conf.dist/${template}.template $PREFIX/$ETC_HIVE/conf.dist/${template}
 done
 cp hive-site.xml $PREFIX/$ETC_HIVE/conf.dist
-sed -i -e "s|@VERSION@|${HIVE_VERSION}|" $PREFIX/$ETC_HIVE/conf.dist/hive-site.xml
+sed -i -e "s|@VERSION@|${HIVE_VERSION}|" \
+       -e "s|@HIVE_LIB_DIR@|${HIVE_DIR}/lib|g" \
+       $PREFIX/$ETC_HIVE/conf.dist/hive-site.xml
 
 ln -s $NP_ETC_HIVE/conf $PREFIX/$HIVE_DIR/conf
 
